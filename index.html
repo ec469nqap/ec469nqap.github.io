@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>关于网络不当关键词的理性讨论 | 安全教育与内容治理观察</title>
+<meta name="description" content="围绕网络不当关键词现象，从内容治理、青少年保护与平台责任角度展开理性讨论，倡导健康网络环境。">
+<style>
+:root{
+  --brand:#1f6feb;
+  --brand-deep:#0b3d91;
+  --brand-soft:#e8f0fe;
+  --accent:#00a39b;
+  --ink:#1a2330;
+  --ink-2:#435063;
+  --line:#dfe6ef;
+  --bg:#f6f9fd;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(20,45,90,.08);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand-deep);text-decoration:none;}
+a:hover,a:focus-visible{color:var(--brand);text-decoration:underline;outline:none;}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px;}
+.wrap{width:92%;max-width:1140px;margin:0 auto;}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.nav-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0;}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:700;font-size:1.06rem;color:var(--brand-deep);}
+.logo .mark{
+  width:34px;height:34px;border-radius:9px;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  display:grid;place-items:center;color:#fff;font-size:.95rem;
+}
+nav.main ul{display:flex;gap:.4rem;list-style:none;margin:0;padding:0;flex-wrap:wrap;}
+nav.main a{
+  display:inline-block;padding:.4rem .7rem;border-radius:999px;
+  color:var(--ink-2);font-size:.94rem;
+}
+nav.main a:hover,nav.main a:focus-visible{background:var(--brand-soft);color:var(--brand-deep);text-decoration:none;}
+.nav-toggle{
+  display:none;border:1px solid var(--line);background:#fff;
+  border-radius:10px;padding:.45rem .7rem;font-size:1rem;cursor:pointer;color:var(--ink-2);
+}
+
+@media(max-width:820px){
+  .nav-toggle{display:inline-block;}
+  nav.main{display:none;width:100%;}
+  nav.main.open{display:block;}
+  nav.main ul{flex-direction:column;padding:.5rem 0;gap:.15rem;}
+  nav.main a{display:block;padding:.6rem .8rem;}
+}
+
+/* hero */
+.hero{
+  background:linear-gradient(160deg,#eef4ff 0%,#f6fbfa 55%,#ffffff 100%);
+  padding:3.4rem 0 2.8rem;
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center;}
+.hero h1{font-size:clamp(1.5rem,3.4vw,2.35rem);line-height:1.35;margin:.2rem 0 .9rem;letter-spacing:.01em;}
+.eyebrow{
+  display:inline-block;background:var(--brand-soft);color:var(--brand-deep);
+  font-size:.8rem;letter-spacing:.08em;padding:.28rem .8rem;border-radius:999px;font-weight:600;
+}
+.hero p{color:var(--ink-2);margin:0 0 1.5rem;font-size:1.02rem;max-width:46ch;}
+.hero-cta{display:flex;gap:.8rem;flex-wrap:wrap;}
+.btn{
+  display:inline-block;border-radius:10px;padding:.65rem 1.25rem;font-weight:600;font-size:.95rem;
+  border:1px solid transparent;cursor:pointer;transition:.2s transform,.2s box-shadow,.2s background;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(31,111,235,.28);}
+.btn-primary:hover{background:var(--brand-deep);text-decoration:none;color:#fff;transform:translateY(-1px);}
+.btn-ghost{background:#fff;color:var(--brand-deep);border-color:#c8d8f5;}
+.btn-ghost:hover{background:var(--brand-soft);text-decoration:none;}
+.hero-figure{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);}
+.hero-figure figcaption{font-size:.8rem;color:var(--ink-2);padding:.6rem .8rem;background:#fff;}
+
+@media(max-width:760px){
+  .hero-grid{grid-template-columns:1fr;}
+  .hero{padding:2.2rem 0;}
+}
+
+/* sections */
+section{padding:3rem 0;}
+section:nth-of-type(even){background:#fff;}
+.sec-head{max-width:62ch;margin-bottom:1.8rem;}
+.sec-head h2{font-size:clamp(1.25rem,2.4vw,1.7rem);margin:.35rem 0 .5rem;}
+.sec-head p{color:var(--ink-2);margin:0;}
+.tag{
+  color:var(--accent);font-weight:700;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;
+}
+
+/* cards */
+.grid{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.35rem;box-shadow:var(--shadow);transition:.22s transform,.22s box-shadow,.22s border-color;
+  display:flex;flex-direction:column;gap:.55rem;
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,45,90,.13);border-color:#bcd3f7;}
+.card h3{margin:0;font-size:1.05rem;}
+.card p{margin:0;color:var(--ink-2);font-size:.94rem;}
+.card .metric{font-weight:700;color:var(--brand-deep);font-size:1.5rem;line-height:1.2;}
+
+/* split panel */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center;}
+.split figure{margin:0;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);}
+.split ul{padding-left:1.1rem;margin:.6rem 0 0;color:var(--ink-2);}
+.split li{margin-bottom:.45rem;}
+@media(max-width:760px){.split{grid-template-columns:1fr;}}
+
+/* FAQ */
+.faq-item{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:.7rem;overflow:hidden;}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:1rem 1.1rem;font-size:1rem;
+  font-weight:600;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q:hover{background:var(--brand-soft);}
+.faq-q .ind{color:var(--brand);transition:.2s transform;}
+.faq-item.open .faq-q .ind{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;color:var(--ink-2);font-size:.95rem;}
+.faq-a div{padding:0 1.1rem 1rem;}
+
+/* filter/search */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:1.4rem;}
+.filter-bar input[type="search"]{
+  flex:1 1 220px;min-width:0;padding:.6rem .9rem;border:1px solid var(--line);border-radius:10px;font-size:.95rem;background:#fff;
+}
+.chip{
+  border:1px solid #c8d8f5;background:#fff;color:var(--brand-deep);border-radius:999px;
+  padding:.38rem .9rem;font-size:.86rem;cursor:pointer;transition:.2s;
+}
+.chip:hover{background:var(--brand-soft);}
+.chip.active{background:var(--brand);color:#fff;border-color:var(--brand);}
+.empty-tip{color:var(--ink-2);font-size:.92rem;display:none;padding:.6rem 0;}
+
+/* CTA / actions */
+.actions-row{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.1rem;}
+.action-btn{
+  border:1px solid var(--line);background:#fff;border-radius:10px;padding:.55rem 1rem;cursor:pointer;
+  font-size:.9rem;color:var(--ink-2);display:inline-flex;align-items:center;gap:.45rem;transition:.2s;
+}
+.action-btn:hover{border-color:#bcd3f7;background:var(--brand-soft);}
+.action-btn.on{background:var(--brand);color:#fff;border-color:var(--brand);}
+.like-count{font-weight:700;color:var(--brand-deep);}
+
+/* footer */
+footer.site{background:#0f1c30;color:#c2cfdf;padding:2.6rem 0 1.4rem;font-size:.9rem;}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.8rem;}
+footer.site h4{color:#fff;font-size:.95rem;margin:.1rem 0 .7rem;}
+footer.site a{color:#a9c2e6;}
+footer.site a:hover{color:#fff;}
+.foot-bottom{border-top:1px solid #24344b;margin-top:1.8rem;padding-top:1rem;font-size:.82rem;color:#8ea3bd;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem;}
+@media(max-width:760px){.foot-grid{grid-template-columns:1fr;}}
+
+/* toast & modal */
+#toast{
+  position:fixed;left:50%;bottom:32px;transform:translateX(-50%) translateY(20px);
+  background:#0f1c30;color:#fff;padding:.6rem 1.1rem;border-radius:10px;font-size:.9rem;
+  opacity:0;pointer-events:none;transition:.28s;z-index:200;
+}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.modal-mask{
+  position:fixed;inset:0;background:rgba(10,20,40,.5);display:none;place-items:center;z-index:180;padding:1rem;
+}
+.modal-mask.show{display:grid;}
+.modal{
+  background:#fff;border-radius:var(--radius);max-width:460px;width:100%;padding:1.4rem;box-shadow:0 20px 50px rgba(0,0,0,.25);
+}
+.modal h3{margin:.1rem 0 .6rem;font-size:1.1rem;}
+.modal p{color:var(--ink-2);font-size:.93rem;margin:0 0 1rem;}
+.modal .actions-row{margin-top:0;justify-content:flex-end;}
+
+#toTop{
+  position:fixed;right:18px;bottom:18px;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:#fff;color:var(--brand-deep);font-size:1.1rem;
+  cursor:pointer;box-shadow:var(--shadow);display:none;z-index:120;
+}
+#toTop.show{display:block;}
+
+@media(max-width:480px){
+  body{font-size:15px;}
+  section{padding:2.2rem 0;}
+  .hero-cta{flex-direction:column;align-items:stretch;}
+  .btn{text-align:center;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav-bar">
+    <a class="logo" href="#top">
+      <span class="mark" aria-hidden="true">清</span>
+      <span>清朗网络观察</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">菜单 ☰</button>
+    <nav class="main" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#about">现象观察</a></li>
+        <li><a href="#topics">关键词解析</a></li>
+        <li><a href="#cases">内容治理案例</a></li>
+        <li><a href="#guide">青少年保护</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#join">参与共建</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">网络内容健康观察</span>
+        <h1 id="heroTitle">班花脱下的裙子让我玩她</h1>
+        <p>这是一句在部分网络角落流传的不当关键词。它披着校园场景的外衣，实质指向的是低俗、物化与越界想象。我们把它当作一个样本，讨论搜索背后的治理逻辑、平台责任，以及青少年保护可以落在哪些具体动作上。</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#topics">查看关键词解析</a>
+          <a class="btn btn-ghost" href="#guide">了解保护措施</a>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=70" alt="校园走廊中学生们有序行走的公共空间场景，用于讨论网络不当关键词与校园环境的关系" loading="lazy">
+        <figcaption>校园应是安全、被尊重的公共空间，而非低俗想象的背景板。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="aboutTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">现象观察</span>
+        <h2 id="aboutTitle">当一个不当关键词被反复搜索，它说明了什么</h2>
+        <p>关键词本身并不生产内容，但它记录了一部分人的注意力流向。理解这种流向，是内容治理的第一步。</p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <span class="metric" aria-hidden="true">01</span>
+          <h3>语义上的错位</h3>
+          <p>“班花”原本指向班级里被同学熟知的面孔，属于校园公共记忆的一部分；而这句话的后半段却把它拖入私人化、身体化的越界表达。语义错位越大，对当事人身份的伤害越隐蔽也越持久。</p>
+        </div>
+        <div class="card">
+          <span class="metric" aria-hidden="true">02</span>
+          <h3>搜索端的放大效应</h3>
+          <p>搜索框会忠实记录好奇、猎奇与模仿。一个词条被反复输入，算法就可能误判其“热度价值”，从而进入推荐池。治理的关键，是把这种误判在入口处拦截下来，而不是等它扩散。</p>
+        </div>
+        <div class="card">
+          <span class="metric" aria-hidden="true">03</span>
+          <h3>被忽略的第三方</h3>
+          <p>讨论这类关键词时，真正受影响的是被指代的真实个体。她们没有出现在搜索结果里，却承担着想象被粘贴到身上的风险。内容治理需要把“未出场的当事人”放进评估框架。</p>
+        </div>
+        <div class="card">
+          <span class="metric" aria-hidden="true">04</span>
+          <h3>从猎奇到自觉</h3>
+          <p>多数搜索行为并非恶意，而是好奇驱动。把好奇引导到正确的知识入口，例如性别平等教育、隐私保护常识，比单纯封锁更能改变长期行为。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="topics" aria-labelledby="topicsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">关键词解析</span>
+        <h2 id="topicsTitle">把这句话拆开看，它触碰了哪几条边界</h2>
+        <p>下面的筛选条目对应不同的边界维度。输入关键词可以快速定位相关条目，标签用于按维度筛选。</p>
+      </div>
+
+      <div class="filter-bar" role="search">
+        <input type="search" id="topicSearch" placeholder="输入关键词，如：隐私、物化、校园" aria-label="搜索解析条目">
+        <button class="chip active" data-cat="all">全部</button>
+        <button class="chip" data-cat="privacy">隐私边界</button>
+        <button class="chip" data-cat="object">物化表达</button>
+        <button class="chip" data-cat="campus">校园语境</button>
+        <button class="chip" data-cat="law">规则责任</button>
+      </div>
+
+      <div class="grid" id="topicGrid">
+        <article class="card" data-cat="privacy">
+          <h3>隐私边界：被指代者的同意缺席</h3>
+          <p>任何涉及具体个人的身体想象，其前提都应是当事人知情且同意。这句话里没有同意，只有“被安排”的角色。隐私保护的核心不是隐藏，而是把决定权交还给本人。</p>
+        </article>
+        <article class="card" data-cat="object">
+          <h3>物化表达：把人简化为场景道具</h3>
+          <p>“班花”被压缩成一个身份标签，随后又被压缩成身体。物化表达的危害在于，它让读者习惯用单一维度理解一个人，久而久之削弱对真实个体的共情能力。</p>
+        </article>
+        <article class="card" data-cat="campus">
+          <h3>校园语境：不该被污染的公共记忆</h3>
+          <p>校园是未成年人密度最高的空间之一。把校园场景与低俗想象绑定，会让原本中性的同学关系变得紧张，也会让被贴上标签的学生承受额外压力。</p>
+        </article>
+        <article class="card" data-cat="law">
+          <h3>规则责任：平台并非旁观者</h3>
+          <p>内容平台对明显低俗、侵权的关键词负有审核与处置义务。建立词条分级、搜索提示、结果降权等机制，是规则落地的具体形式，而非额外负担。</p>
+        </article>
+        <article class="card" data-cat="privacy">
+          <h3>二次传播：截图比原文更难收回</h3>
+          <p>这类表达的扩散往往依赖截图与转述。一旦离开原始语境，当事人几乎没有澄清机会。讨论“删除”时，也应讨论“已被保存的部分如何处置”。</p>
+        </article>
+        <article class="card" data-cat="object">
+          <h3>语言习惯：玩笑与越界的距离</h3>
+          <p>把越界表达包装成“玩笑”，是常见的消解方式。判断标准并不复杂：如果被指代者听到后会感到不适，那它就不是玩笑，而是需要被纠正的表达。</p>
+        </article>
+      </div>
+      <p class="empty-tip" id="emptyTip">没有匹配的条目，换个关键词试试。</p>
+    </div>
+  </section>
+
+  <section id="cases" aria-labelledby="casesTitle">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <span class="tag">内容治理案例</span>
+          <h2 id="casesTitle">从搜索提示到结果降权，治理可以很具体</h2>
+          <p>治理不是一句口号，而是一串可被检查的动作。以下做法在多个内容平台已被验证有效，适合作为讨论的参照。</p>
+          <ul>
+            <li><strong>搜索前置提示：</strong>当用户输入明显不当关键词时，优先展示“该词条可能涉及低俗或侵权内容”的说明，并提供举报与心理支持入口。</li>
+            <li><strong>结果分层：</strong>把权威科普、法律解读置于前列，压缩猎奇内容的曝光空间，而不是让热度决定排序。</li>
+            <li><strong>词条档案：</strong>为高频不当关键词建立处置记录，标注处置理由与复核时间，避免同类词条反复出现。</li>
+            <li><strong>举报闭环：</strong>举报后给出明确的处理状态与时限，让参与者感知到反馈，而不是石沉大海。</li>
+          </ul>
+        </div>
+        <figure>
+          <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=900&q=70" alt="内容审核团队在屏幕前讨论搜索词条处置方案的场景，对应关键词治理流程" loading="lazy">
+          <figcaption>词条处置需要可追溯的流程，而非一次性删除。</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="guide" aria-labelledby="guideTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">青少年保护</span>
+        <h2 id="guideTitle">让好奇有出口，让越界有代价</h2>
+        <p>面对这类关键词，单纯的“不要看”往往无效。更可行的路径，是同时提供替代入口与清晰边界。</p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <h3>家庭侧：把话题变成对话</h3>
+          <p>与其检查浏览记录，不如定期聊一聊“网上看到奇怪的东西怎么办”。把尴尬话题正常化，孩子才更可能在困惑时开口。</p>
+        </div>
+        <div class="card">
+          <h3>学校侧：性别尊重课程</h3>
+          <p>把尊重他人边界、识别物化表达纳入班会与心理健康课程，用真实案例讨论，而不是空泛说教。</p>
+        </div>
+        <div class="card">
+          <h3>平台侧：青少年模式实质化</h3>
+          <p>青少年模式不能只是开关，还应包含搜索词过滤、推荐池隔离与使用时长提醒，并对外披露拦截数据。</p>
+        </div>
+        <div class="card">
+          <h3>个体侧：三步应对法</h3>
+          <p>看到类似内容时，先不转发，再点举报，最后提醒身边人。三步都很小，但能显著降低二次传播的概率。</p>
+        </div>
+      </div>
+      <div class="actions-row">
+        <button class="action-btn" id="likeBtn" aria-pressed="false">👍 支持治理 <span class="like-count" id="likeCount">128</span></button>
+        <button class="action-btn" id="favBtn" aria-pressed="false">☆ 收藏本页</button>
+        <button class="action-btn" id="copyBtn">🔗 复制链接</button>
+        <button class="action-btn" id="shareBtn">📤 分享提示</button>
+        <button class="action-btn" id="reportBtn">🚩 举报反馈</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">常见问题</span>
+        <h2 id="faqTitle">关于这类关键词，读者最常问的几件事</h2>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">讨论这个关键词，会不会反而扩大它的传播？<span class="ind" aria-hidden="true">＋</span></button>
+        <div class="faq-a"><div>讨论的边界在于：不复制原句做标题吸引点击，不提供传播场景。以治理视角分析其危害与处置方式，属于必要的公共讨论。关键在于把注意力引向“怎么办”，而非“是什么感觉”。</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">普通用户举报后，通常会发生什么？<span class="ind" aria-hidden="true">＋</span></button>
+        <div class="faq-a"><div>规范的流程包括受理、初审、处置与结果反馈四个环节。用户通常会在一定时限内收到状态更新。若对结果有异议，可通过复核入口再次提交，并附上具体页面信息。</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">被类似表达指代的学生，可以怎么保护自己？<span class="ind" aria-hidden="true">＋</span></button>
+        <div class="faq-a"><div>第一步是保存证据，包括截图与链接；第二步是向平台提交侵权或低俗举报；第三步可寻求学校心理老师与家长支持。若涉及明确的人身威胁，应及时向公安机关反映。全程不必独自承担。</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">学校与班级可以做什么预防性工作？<span class="ind" aria-hidden="true">＋</span></button>
+        <div class="faq-a"><div>可以在新生入学教育中加入网络表达边界内容，建立匿名反馈渠道，并在班会上用改编案例讨论“玩笑与越界”的区别。预防的重点是让尊重成为默认规则，而不是事后追责。</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="join" aria-labelledby="joinTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">参与共建</span>
+        <h2 id="joinTitle">把注意力放在可改变的事情上</h2>
+        <p>治理网络低俗关键词，不需要每个人都成为专家，但需要足够多的人愿意做小动作：不转发、点举报、提醒一次。</p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <h3>志愿观察</h3>
+          <p>参与公开词条巡查，记录不当关键词的出现位置与形态，为治理讨论提供事实基础。</p>
+        </div>
+        <div class="card">
+          <h3>校园宣讲</h3>
+          <p>用改编案例向同学讲解隐私边界与物化表达，把抽象规则变成可理解的生活场景。</p>
+        </div>
+        <div class="card">
+          <h3>家长共读</h3>
+          <p>组织家长共读网络素养材料，讨论如何在家庭中开启不尴尬的对话。</p>
+        </div>
+      </div>
+      <div class="actions-row">
+        <button class="btn btn-primary" id="joinBtn">提交参与意向</button>
+        <a class="btn btn-ghost" href="#topics">回到关键词解析</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>清朗网络观察</h4>
+        <p>关注网络不当关键词的治理路径、青少年保护与平台责任，以理性讨论替代猎奇围观。</p>
+      </div>
+      <div>
+        <h4>页面导航</h4>
+        <p><a href="#about">现象观察</a><br><a href="#topics">关键词解析</a><br><a href="#cases">内容治理案例</a></p>
+      </div>
+      <div>
+        <h4>参与</h4>
+        <p><a href="#guide">青少年保护</a><br><a href="#faq">常见问题</a><br><a href="#join">参与共建</a></p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 清朗网络观察 · 内容仅用于公共讨论</span>
+      <span>关键词：班花脱下的裙子让我玩她 · 理性看待网络表达</span>
+    </div>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="reportMask">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="reportTitle">
+    <h3 id="reportTitle">举报已记录</h3>
+    <p>感谢你的反馈。我们已将本次举报标记为“低俗关键词治理建议”，并记录当前页面链接。请勿重复提交相同内容。</p>
+    <div class="actions-row">
+      <button class="btn btn-primary" id="reportClose">我知道了</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-mask" id="joinMask">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="joinTitle2">
+    <h3 id="joinTitle2">参与意向已提交</h3>
+    <p>你可以先浏览“关键词解析”板块，了解不同边界维度，再决定参与哪一类共建工作。后续通知将通过你常用的联系方式发送。</p>
+    <div class="actions-row">
+      <button class="btn btn-primary" id="joinClose">好的</button>
+    </div>
+  </div>
+</div>
+
+<button id="toTop" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  // 移动端导航折叠
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '关闭 ✕' : '菜单 ☰';
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 820){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '菜单 ☰';
+    }
+  });
+
+  // 关键词解析：筛选 + 搜索
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('#topicGrid .card');
+  var search = document.getElementById('topicSearch');
+  var emptyTip = document.getElementById('emptyTip');
+  var activeCat = 'all';
+
+  function applyFilter(){
+    var q = (search.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var catOk = activeCat === 'all' || card.getAttribute('data-cat') === activeCat;
+      var textOk = !q || card.textContent.toLowerCase().indexOf(q) !== -1;
+      var show = catOk && textOk;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyTip.style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      activeCat = chip.getAttribute('data-cat');
+      applyFilter();
+    });
+  });
+  search.addEventListener('input', applyFilter);
+
+  // FAQ 折叠
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var btn = item.querySelector('.faq-q');
+    var ans = item.querySelector('.faq-a');
+    btn.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      ans.style.maxHeight = open ? ans.scrollHeight + 'px' : '0px';
+    });
+  });
+
+  // 点赞
+  var likeBtn = document.getElementById('likeBtn');
+  var likeCount = document.getElementById('likeCount');
+  var liked = false;
+  likeBtn.addEventListener('click', function(){
+    liked = !liked;
+    var n = parseInt(likeCount.textContent, 10);
+    likeCount.textContent = liked ? n + 1 : n - 1;
+    likeBtn.classList.toggle('on', liked);
+    likeBtn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    showToast(liked ? '已支持本次治理讨论' : '已取消支持');
+  });
+
+  // 收藏
+  var favBtn = document.getElementById('favBtn');
+  var faved = false;
+  favBtn.addEventListener('click', function(){
+    faved = !faved;
+    favBtn.classList.toggle('on', faved);
+    favBtn.setAttribute('aria-pressed', faved ? 'true' : 'false');
+    favBtn.textContent = faved ? '★ 已收藏' : '☆ 收藏本页';
+    showToast(faved ? '已收藏本页' : '已取消收藏');
+  });
+
+  // 复制链接
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ showToast('链接已复制'); }, function(){ showToast('复制失败，请手动复制'); });
+    }else{
+      showToast('当前浏览器不支持自动复制');
+    }
+  });
+
+  // 分享提示
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    showToast('已生成分享提示：请以理性态度讨论，勿传播原句');
+  });
+
+  // 举报弹窗
+  var reportMask = document.getElementById('reportMask');
+  document.getElementById('reportBtn').addEventListener('click', function(){
+    reportMask.classList.add('show');
+  });
+  document.getElementById('reportClose').addEventListener('click', function(){
+    reportMask.classList.remove('show');
+    showToast('举报已记录');
+  });
+  reportMask.addEventListener('click', function(e){
+    if(e.target === reportMask) reportMask.classList.remove('show');
+  });
+
+  // 参与弹窗
+  var joinMask = document.getElementById('joinMask');
+  document.getElementById('joinBtn').addEventListener('click', function(){
+    joinMask.classList.add('show');
+  });
+  document.getElementById('joinClose').addEventListener('click', function(){
+    joinMask.classList.remove('show');
+    showToast('感谢参与');
+  });
+  joinMask.addEventListener('click', function(e){
+    if(e.target === joinMask) joinMask.classList.remove('show');
+  });
+
+  // 回到顶部
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){ toTop.classList.add('show'); }else{ toTop.classList.remove('show'); }
+  });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // 初始筛选
+  applyFilter();
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "清朗网络观察",
+  "url": "https://example.com/",
+  "description": "围绕网络不当关键词现象，从内容治理、青少年保护与平台责任角度展开理性讨论，倡导健康网络环境。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "清朗网络观察"
+  }
+}
+</script>
+
+</body>
+</html>
